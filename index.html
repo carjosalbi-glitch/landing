@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spazio Green Solutions | Torrejón de Ardoz - Etiqueta ECO y Ahorro GLP</title>
+    
+    <!-- SEO & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Scripts: Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#87c332',
+              accent: '#f3f8eb',
+            },
+            boxShadow: {
+              '3xl': '0 35px 60px -15px rgba(0, 0, 0, 0.1)',
+              '4xl': '0 45px 80px -20px rgba(135, 195, 50, 0.15)',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Scripts: React & Babel for browser execution -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: #101010;
+            margin: 0;
+            padding: 0;
+        }
+        .scroll-mt-navbar { scroll-margin-top: 100px; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="antialiased">
+    <div id="root"></div>
+
+    <!-- El código React/TSX ahora vive dentro del HTML para compatibilidad directa -->
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- ICONOS (Simulación de Lucide para evitar dependencias externas complejas) ---
+        const Icon = ({ name, size = 24, className = "" }) => {
+            // Un pequeño helper para usar SVG de Lucide rápidamente
+            return (
+                <span className={`inline-block ${className}`} style={{ width: size, height: size }}>
+                    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        {name === 'check' && <polyline points="20 6 9 17 4 12" />}
+                        {name === 'car' && <><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 13.1V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></>}
+                        {name === 'phone' && <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />}
+                        {name === 'mail' && <><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>}
+                        {name === 'map-pin' && <><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></>}
+                        {name === 'leaf' && <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C10.9 14.4 12 13.8 14 11.3c1 2 2 4.2 2 8 0 1-1 1.7-2 1.7-4 0-6.13-.5-8.5-2C4 18 3.1 17.5 2 21Z" />}
+                        {name === 'shield' && <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />}
+                        {name === 'menu' && <><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></>}
+                        {name === 'x' && <><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></>}
+                        {name === 'send' && <><line x1="22" x2="11" y1="2" y2="13"/><polyline points="22 2 15 22 11 13 2 9 22 2"/></>}
+                        {name === 'user' && <><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></>}
+                    </svg>
+                </span>
+            )
+        }
+
+        const Button = ({ children, className = '', href = '#' }) => (
+            <a href={href} className={`inline-flex items-center justify-center px-10 py-4 rounded-full font-bold transition-all duration-300 transform hover:scale-105 shadow-xl ${className}`}>
+                {children}
+            </a>
+        );
+
+        const Navbar = () => {
+            const [isOpen, setIsOpen] = useState(false);
+            return (
+                <nav className="fixed w-full z-50 bg-white/95 backdrop-blur-lg shadow-sm py-4">
+                    <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
+                        <img src="https://spaziogreensolutions.es/wp-content/uploads/2025/01/logo-spazio-green-solutions.png" alt="Logo" className="h-10 md:h-14" />
+                        <div className="hidden lg:flex gap-8 items-center font-bold">
+                            <a href="#zbe" className="hover:text-primary transition">ZBE</a>
+                            <a href="#servicios" className="hover:text-primary transition">Servicios</a>
+                            <a href="#beneficios" className="hover:text-primary transition">Ventajas</a>
+                            <a href="#consulta" className="bg-primary text-white px-6 py-2 rounded-full hover:shadow-lg transition">Presupuesto Gratis</a>
+                        </div>
+                        <button className="lg:hidden p-2" onClick={() => setIsOpen(!isOpen)}>
+                            {isOpen ? <Icon name="x" size={30} /> : <Icon name="menu" size={30} />}
+                        </button>
+                    </div>
+                    {isOpen && (
+                        <div className="lg:hidden bg-white border-t p-6 flex flex-col gap-4 shadow-xl">
+                            <a href="#zbe" className="font-bold text-xl" onClick={()=>setIsOpen(false)}>ZBE</a>
+                            <a href="#servicios" className="font-bold text-xl" onClick={()=>setIsOpen(false)}>Servicios</a>
+                            <a href="#beneficios" className="font-bold text-xl" onClick={()=>setIsOpen(false)}>Ventajas</a>
+                            <a href="#consulta" className="bg-primary text-white text-center py-4 rounded-xl font-bold" onClick={()=>setIsOpen(false)}>Presupuesto Gratis</a>
+                        </div>
+                    )}
+                </nav>
+            );
+        };
+
+        const ConsultationForm = () => {
+            const [form, setForm] = useState({ name: '', phone: '', car: '', message: '' });
+            const [status, setStatus] = useState('idle');
+            const [msg, setMsg] = useState('');
+
+            const handleSubmit = async (e) => {
+                e.preventDefault();
+                setStatus('submitting');
+                try {
+                    const response = await fetch('send.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(form)
+                    });
+                    const res = await response.json();
+                    if (res.status === 'success') {
+                        setStatus('success');
+                        setForm({ name: '', phone: '', car: '', message: '' });
+                    } else {
+                        setStatus('error');
+                        setMsg(res.message);
+                    }
+                } catch (e) {
+                    setStatus('error');
+                    setMsg('No se pudo conectar con el servidor.');
+                }
+            };
+
+            return (
+                <section id="consulta" className="py-24 bg-white scroll-mt-navbar">
+                    <div className="container mx-auto px-6 md:px-12 flex flex-col lg:flex-row gap-16">
+                        <div className="lg:w-1/2">
+                            <span className="text-primary font-bold uppercase tracking-widest text-sm mb-4 block">CONTACTO DIRECTO</span>
+                            <h2 className="text-4xl md:text-5xl font-black mb-8 leading-tight">¿Hablamos de tu ahorro? <br/><span className="text-primary">Torrejón de Ardoz</span></h2>
+                            <p className="text-xl text-gray-600 mb-8 leading-relaxed">Pídenos presupuesto sin compromiso. Analizamos tu vehículo (Gasolina o Diésel) y te enviamos el estudio técnico en 24h.</p>
+                            <div className="space-y-6">
+                                <div className="flex items-center gap-6 p-6 bg-accent rounded-3xl">
+                                    <Icon name="mail" className="text-primary" size={32} />
+                                    <span className="text-xl font-bold">info@spaziogreensolutions.es</span>
+                                </div>
+                                <div className="flex items-center gap-6 p-6 bg-gray-100 rounded-3xl">
+                                    <Icon name="phone" className="text-primary" size={32} />
+                                    <span className="text-xl font-bold">+34 655 04 58 51</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="lg:w-1/2">
+                            <div className="bg-accent p-8 md:p-12 rounded-[3rem] shadow-2xl border-2 border-primary/10">
+                                {status === 'success' ? (
+                                    <div className="text-center py-12">
+                                        <div className="bg-primary text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                                            <Icon name="check" size={40} />
+                                        </div>
+                                        <h3 className="text-3xl font-black mb-4">¡Enviado con éxito!</h3>
+                                        <p className="text-xl text-gray-600">Revisaremos tu ficha técnica y te llamaremos pronto.</p>
+                                        <button onClick={()=>setStatus('idle')} className="mt-8 text-primary font-bold underline">Enviar otro mensaje</button>
+                                    </div>
+                                ) : (
+                                    <form className="grid gap-6" onSubmit={handleSubmit}>
+                                        <div className="relative">
+                                            <Icon name="user" className="absolute left-4 top-5 text-gray-400" size={20} />
+                                            <input required name="name" value={form.name} onChange={e=>setForm({...form, name: e.target.value})} type="text" placeholder="Tu Nombre Completo" className="w-full pl-12 pr-6 py-4 rounded-2xl outline-none focus:ring-4 focus:ring-primary/20 border-none shadow-sm" />
+                                        </div>
+                                        <div className="relative">
+                                            <Icon name="phone" className="absolute left-4 top-5 text-gray-400" size={20} />
+                                            <input required name="phone" value={form.phone} onChange={e=>setForm({...form, phone: e.target.value})} type="tel" placeholder="Tu Teléfono" className="w-full pl-12 pr-6 py-4 rounded-2xl outline-none focus:ring-4 focus:ring-primary/20 border-none shadow-sm" />
+                                        </div>
+                                        <div className="relative">
+                                            <Icon name="car" className="absolute left-4 top-5 text-gray-400" size={20} />
+                                            <input required name="car" value={form.car} onChange={e=>setForm({...form, car: e.target.value})} type="text" placeholder="Vehículo (Modelo y Año)" className="w-full pl-12 pr-6 py-4 rounded-2xl outline-none focus:ring-4 focus:ring-primary/20 border-none shadow-sm" />
+                                        </div>
+                                        <textarea name="message" value={form.message} onChange={e=>setForm({...form, message: e.target.value})} placeholder="Dudas o comentarios..." rows="3" className="w-full px-6 py-4 rounded-2xl outline-none focus:ring-4 focus:ring-primary/20 border-none shadow-sm resize-none"></textarea>
+                                        
+                                        <button type="submit" disabled={status==='submitting'} className="bg-primary text-white py-5 rounded-2xl font-black text-xl shadow-xl hover:scale-[1.02] transition transform active:scale-95">
+                                            {status === 'submitting' ? 'Enviando lead...' : 'Solicitar Presupuesto ECO'}
+                                        </button>
+                                        {status === 'error' && <p className="text-red-500 font-bold text-center">{msg}</p>}
+                                    </form>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const App = () => {
+            return (
+                <div className="min-h-screen">
+                    <Navbar />
+                    
+                    {/* Hero Section */}
+                    <header className="relative pt-40 pb-24 overflow-hidden" style={{ backgroundImage: `url('https://spaziogreensolutions.es/wp-content/uploads/2025/01/fondo-spazio-green-solutions.png')`, backgroundSize: 'cover' }}>
+                        <div className="absolute inset-0 bg-white/80 backdrop-blur-sm"></div>
+                        <div className="container mx-auto px-6 md:px-12 relative z-10 flex flex-col lg:flex-row items-center gap-16">
+                            <div className="lg:w-3/5 text-center lg:text-left">
+                                <span className="inline-block bg-primary text-white px-6 py-2 rounded-full font-bold mb-6 text-sm">ELIMINA LAS RESTRICCIONES ZBE</span>
+                                <h1 className="text-5xl md:text-7xl font-black text-[#101010] leading-tight mb-8">
+                                    Taller GLP en <br/><span className="text-primary italic">Torrejón de Ardoz</span>
+                                </h1>
+                                <p className="text-2xl text-gray-700 mb-10 max-w-2xl leading-relaxed">
+                                    Transformamos tu coche de siempre en un vehículo ECO. Ahorra un 45% y circula por Madrid sin multas.
+                                </p>
+                                <Button href="#consulta" className="bg-primary text-white text-xl px-12">Empieza a Ahorrar</Button>
+                            </div>
+                            <div className="lg:w-2/5">
+                                <img src="https://spaziogreensolutions.es/wp-content/uploads/2025/01/transformacion-a-glp-de-vehiculos-particulares.png" className="rounded-[3rem] shadow-4xl transform lg:rotate-3 transition duration-700 hover:rotate-0" alt="Coche GLP" />
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* ZBE Section */}
+                    <section id="zbe" className="py-24 bg-accent scroll-mt-navbar">
+                        <div className="container mx-auto px-6 md:px-12 text-center max-w-4xl">
+                            <img src="https://spaziogreensolutions.es/wp-content/uploads/2024/11/etiqueta-eco-470x470-1.png" className="h-40 mx-auto mb-10 drop-shadow-2xl" alt="Etiqueta ECO" />
+                            <h2 className="text-4xl font-black mb-8 italic">¿Te preocupa la nueva normativa ZBE en Torrejón?</h2>
+                            <p className="text-2xl text-gray-700 leading-relaxed font-medium">
+                                No necesitas comprar un coche eléctrico. Con GLP, tu motor gasolina o diésel actual recibe la etiqueta ECO oficial de la DGT.
+                            </p>
+                        </div>
+                    </section>
+
+                    {/* Beneficios */}
+                    <section id="beneficios" className="py-24 bg-white scroll-mt-navbar">
+                        <div className="container mx-auto px-6 md:px-12">
+                            <div className="text-center mb-16">
+                                <h2 className="text-4xl md:text-5xl font-black mb-4">¿Por qué pasarse al GLP?</h2>
+                                <p className="text-xl text-gray-500">Más autonomía, menos emisiones, mucho más ahorro.</p>
+                            </div>
+                            <div className="grid md:grid-cols-3 gap-12">
+                                <div className="p-10 bg-accent rounded-[3rem] text-center border-b-8 border-primary transition-transform hover:-translate-y-3">
+                                    <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-md text-primary"><Icon name="leaf" size={40} /></div>
+                                    <h3 className="text-2xl font-black mb-4">Etiqueta ECO</h3>
+                                    <p className="text-gray-600 text-lg">Acceso total al centro de las ciudades y bonificaciones en parkings.</p>
+                                </div>
+                                <div className="p-10 bg-[#101010] text-white rounded-[3rem] text-center border-b-8 border-primary transition-transform hover:-translate-y-3">
+                                    <div className="w-20 h-20 bg-white/10 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-md text-primary"><Icon name="shield" size={40} /></div>
+                                    <h3 className="text-2xl font-black mb-4">Ahorro 45%</h3>
+                                    <p className="text-gray-400 text-lg">El GLP cuesta casi la mitad que la gasolina o el diésel.</p>
+                                </div>
+                                <div className="p-10 bg-accent rounded-[3rem] text-center border-b-8 border-primary transition-transform hover:-translate-y-3">
+                                    <div className="w-20 h-20 bg-white rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-md text-primary"><Icon name="car" size={40} /></div>
+                                    <h3 className="text-2xl font-black mb-4">Doble Autonomía</h3>
+                                    <p className="text-gray-600 text-lg">Usa dos depósitos. Supera los 1.000km de rango sin repostar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <ConsultationForm />
+
+                    {/* Ubicación */}
+                    <section className="py-24 bg-accent">
+                        <div className="container mx-auto px-6 md:px-12 text-center">
+                            <h2 className="text-4xl font-black mb-12">Tu Taller GLP a un paso de Torrejón</h2>
+                            <p className="text-xl text-gray-600 mb-12">A solo 15 minutos por la A-2. Servicio profesional y homologado.</p>
+                            <div className="rounded-[3rem] overflow-hidden shadow-3xl h-[450px]">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3028.8973857397164!2d-3.2142912!3d40.6100876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd43ad000168c20f%3A0x8f377f7d45e375ab!2sTaller%20Spazio%20Green%20Solutions!5e0!3m2!1ses!2ses!4v1767955040533!5m2!1ses!2ses" width="100%" height="100%" style={{border:0}} allowFullScreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer className="bg-[#101010] text-white py-12 text-center">
+                        <img src="https://spaziogreensolutions.es/wp-content/uploads/2025/01/logo-spazio-green-solutions.png" className="h-12 mx-auto mb-8 brightness-0 invert" alt="Logo Footer" />
+                        <p className="text-gray-500">© 2026 Spazio Green Solutions | Especialistas GLP Torrejón de Ardoz</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

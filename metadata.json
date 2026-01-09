@@ -1,0 +1,7 @@
+{
+  "name": "Spazio Green Solutions - Torrejón de Ardoz",
+  "description": "Landing page persuasiva para la transformación de vehículos a GLP en Torrejón de Ardoz, con enfoque en etiqueta ECO y ahorro del 45%.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
